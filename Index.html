@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrícia Lopes - Psicologia & Neuropsicologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #40E0D0; /* Verde Turquesa */
+            --secondary: #9370DB; /* Lilás */
+            --accent: #E6E6FA; 
+            --light: #FDFDFF;
+            --text: #2F4F4F;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem 5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
+        
+        /* Alteração da cor para branco conforme solicitado */
+        header p { 
+            margin: 8px 0 0; 
+            color: #FFFFFF; 
+            opacity: 1; 
+            font-weight: 300; 
+            font-size: 1.1rem; 
+        }
+
+        .crp { font-size: 0.85rem; background: rgba(255,255,255,0.25); padding: 4px 15px; border-radius: 20px; margin-top: 15px; display: inline-block; font-weight: bold; }
+
+        .container {
+            max-width: 600px;
+            margin: -40px auto 40px;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .card:active { transform: scale(0.98); }
+
+        .card-header {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            transition: all 0.4s cubic-bezier(0, 1, 0, 1);
+            opacity: 0;
+        }
+
+        .card.active { padding-bottom: 25px; }
+        .card.active .card-content {
+            max-height: 2000px; 
+            opacity: 1;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .card.active .fa-chevron-down { transform: rotate(180deg); }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .fa-chevron-down { color: var(--secondary); transition: transform 0.3s ease; }
+
+        p { font-size: 0.98rem; color: #444; margin-bottom: 15px; }
+
+        .payment-list {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid var(--accent);
+            margin-top: 10px;
+        }
+
+        .payment-item { 
+            flex: 1;
+            text-align: center; 
+            font-size: 0.85rem; 
+            color: var(--secondary); 
+            font-weight: bold; 
+        }
+
+        .payment-item i { font-size: 1.6rem; display: block; margin-bottom: 8px; color: var(--primary); }
+
+        .info-topics { list-style: none; padding: 0; margin-top: 15px; }
+        .info-topics li {
+            background: var(--light);
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.92rem;
+            color: #555;
+        }
+
+        .info-topics b { color: var(--secondary); display: block; margin-bottom: 5px; font-size: 1rem; }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
+
+        footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #888; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Patrícia Lopes</h1>
+    <p>Psicóloga e Neuropsicóloga</p>
+    <span class="crp">CRP: 06/186131</span>
+</header>
+
+<div class="container">
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="card-header">
+            <h2><i class="fas fa-hand-holding-heart"></i> Como funciona a psicoterapia?</h2>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="card-content">
+            <p>A psicoterapia é um acompanhamento psicológico semanal, pensado como um espaço seguro de escuta, acolhimento e cuidado com a sua história.</p>
+            <p>Trabalho com a abordagem da <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, com foco no tratamento de transtornos mentais. Vamos olhar para seus pensamentos, emoções e comportamentos, com o objetivo de compreender o que você está vivendo e construir formas mais assertivas de lidar com tudo isso.</p>
+            <p>Os atendimentos são <strong>online</strong>, por videochamada, através do Google Meet. Trabalho com pacote mensal de 4 sessões, com encontros semanais de 45 a 50 minutos.</p>
+        </div>
+    </div>
+
+    <div class="card" onclick="toggleCard(this)">
+        <div class="card-header">
+            <h2><i class="fas fa-brain"></i> Avaliação Neuropsicológica</h2>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="card-content">
+            <p>A avaliação neuropsicológica é um processo mais estruturado, voltado para uma compreensão mais aprofundada do seu funcionamento cognitivo, emocional e comportamental.</p>
+            <p>Ela é especialmente importante quando buscamos um diagnóstico mais preciso e um direcionamento mais claro para o manejo terapêutico, principalmente em casos relacionados a transtornos do neurodesenvolvimento.</p>
+            <p>Ao longo do processo, vamos investigar aspectos como atenção, memória, linguagem, raciocínio e outras funções importantes, sempre de forma cuidadosa e individualizada. A avaliação é composta por etapas, que incluem entrevista inicial, aplicação de testes, análise dos resultados e devolutiva, com a entrega de um relatório completo ao final.</p>
+        </div>
+    </div>
+
+    <div class="card" style="border-left-color: var(--secondary);" onclick="toggleCard(this)">
+        <div class="card-header">
+            <h2><i class="fas fa-wallet"></i> Formas de Pagamento</h2>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="card-content">
+            <div class="payment-list">
+                <div class="payment-item"><i class="fas fa-qrcode"></i> Pix</div>
+                <div class="payment-item"><i class="fas fa-credit-card"></i> Crédito</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="border-left-color: var(--secondary);" onclick="toggleCard(this)">
+        <div class="card-header">
+            <h2><i class="fas fa-info-circle"></i> Valores e Atendimento</h2>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="card-content">
+            <ul class="info-topics">
+                <li>
+                    <b>Psicoterapia</b>
+                    “A psicoterapia é um processo que acontece com constância, cuidado e continuidade.
+                    <br><br>
+                    Por isso, trabalho com pacote mensal de 4 sessões, com encontros semanais de 45 a 50 minutos, sempre no mesmo dia e horário. Isso ajuda a construir um espaço estável e seguro para o seu processo.
+                    <br><br>
+                    Os atendimentos são online, por videochamada, através do Google Meet.
+                    <br><br>
+                    <strong>Valor do pacote mensal: R$ 280,00.</strong>”
+                </li>
+                <li>
+                    <b>Avaliação neuropsicológica</b>
+                    “A avaliação neuropsicológica é um processo mais aprofundado, indicado quando há necessidade de maior clareza diagnóstica e direcionamento terapêutico.
+                    <br><br>
+                    Ela é realizada ao longo de 7 a 10 sessões e inclui todas as etapas: entrevistas, aplicação de testes, análise cuidadosa dos resultados e a entrega de um laudo completo ao final.
+                    <br><br>
+                    Todo o processo é feito de forma individualizada e também em formato online.
+                    <br><br>
+                    <strong>Valor do processo completo: R$ 1.800,00.</strong>”
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card" style="border-left-color: #25d366; cursor: default;">
+        <div class="card-header">
+            <h2><i class="fas fa-calendar-check"></i> Como faço para começar?</h2>
+        </div>
+        <div style="padding: 0 25px 25px;">
+            <p>Clique no botão abaixo para agendar sua consulta via WhatsApp.</p>
+            <a href="https://wa.me/5511976825095?text=Olá Patrícia, gostaria de mais informações sobre os seus atendimentos." class="btn-whatsapp">
+                <i class="fab fa-whatsapp fa-lg"></i> AGENDAR PELO WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Patrícia Lopes. <br>
+        CRP: 06/186131
+    </footer>
+</div>
+
+<script>
+    function toggleCard(cardElement) {
+        cardElement.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
